@@ -258,17 +258,11 @@ a { color: inherit; }
 .footer p { margin: 0; }
 .footer a { font-weight: 600; color: var(--c-ink); }
 
-/* ---------- Mobile sticky call bar ---------- */
-.callbar {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 10;
-  padding: var(--s-2) var(--margin) calc(var(--s-2) + env(safe-area-inset-bottom));
-  background: var(--c-ink);
+/* ---------- Mobile tweaks ---------- */
+@media (max-width: 767px) {
+  .hero__lead .more { display: none; }          /* shorter lead on phones */
+  .hero h1 { font-size: calc((100vw - 2 * var(--margin)) / 5.75); letter-spacing: -.055em; }
 }
-.callbar .btn { width: 100%; }
-@media (max-width: 767px) { body { padding-bottom: 72px; } }
-@media (min-width: 768px) { .callbar { display: none; } }
 
 /* ---------- Motion: one subtle load-in ---------- */
 @media (prefers-reduced-motion: no-preference) {
