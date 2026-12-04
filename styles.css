@@ -101,6 +101,7 @@ a { color: inherit; }
   isolation: isolate;
   display: flex;
   flex-direction: column;
+  min-height: 100svh; /* hero is the whole page: tape always sits on the bottom edge */
   color: var(--c-on-dark);
   background: var(--c-ink);
 }
@@ -170,7 +171,6 @@ a { color: inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
 
 @media (min-width: 1024px) {
-  .hero { min-height: 100svh; }
   .hero__body { display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-6) calc(var(--tape-h) + var(--s-6)); }
   .hero__body > .grid { row-gap: 0; }
   .hero__bottom { grid-column: 1 / span 7; margin-top: var(--s-6); }
@@ -221,42 +221,6 @@ a { color: inherit; }
   background-repeat: repeat-x;
 }
 @media (min-width: 1024px) { .tape { position: absolute; left: 0; right: 0; bottom: 0; } }
-
-/* ---------- Projects ---------- */
-.projects { padding-block: var(--s-8) var(--s-7); }
-.projects h2 {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: var(--t-3xl);
-  line-height: 1.05;
-  letter-spacing: -.02em;
-  text-transform: uppercase;
-}
-.projects__intro { grid-column: 1 / -1; margin: var(--s-3) 0 var(--s-5); max-width: 34em; color: var(--c-ink-2); }
-.projects figure { grid-column: 1 / -1; margin: 0 0 var(--s-4); }
-@media (min-width: 768px) {
-  .projects .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .projects figure { grid-column: span 4; }
-}
-.ph {
-  aspect-ratio: 4 / 3;
-  display: grid;
-  place-items: center;
-  padding: var(--s-3);
-  text-align: center;
-  border: 2px dashed var(--c-line);
-  border-radius: var(--radius);
-  color: var(--c-ink-2);
-  font-size: var(--t-sm);
-}
-.projects figcaption { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--c-ink-2); }
-
-/* ---------- Footer ---------- */
-.footer { border-top: 1px solid var(--c-line); padding-block: var(--s-5); font-size: var(--t-sm); color: var(--c-ink-2); }
-.footer p { margin: 0; }
-.footer a { font-weight: 600; color: var(--c-ink); }
 
 /* ---------- Mobile tweaks ---------- */
 @media (max-width: 767px) {
